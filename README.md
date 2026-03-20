@@ -8,19 +8,16 @@ A fully functional blog web application built with Django. This project allows u
 
 * 🧑‍💻 User Authentication (Login / Register / Logout)
 * ✍️ Create, Edit, Delete Blog Posts
-* 📂 Category-based Post Organization
-* 📝 Draft & Published Status
-* 🔍 Search Functionality (optional)
 * 📅 Timestamps (Created / Updated)
-* 💬 Comment System (optional)
+* 💬 Comment System
 
 ---
 
 ## 🛠️ Tech Stack
 
 * **Backend:** Django, Python
-* **Frontend:** HTML, CSS, Bootstrap (or Tailwind)
-* **Database:** SQLite (default) / PostgreSQL
+* **Frontend:** HTML, CSS, Bootstrap
+* **Database:** SQLite
 * **Others:** Django Crispy Forms
 
 ---
