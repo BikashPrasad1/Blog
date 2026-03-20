@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+
+        <div class="card shadow-lg border-0 p-4">
+
+            <h2 class="mb-4 text-center"><i class="bi bi-pencil-square"></i> Create New Post</h2>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <!-- TITLE -->
+                <div class="mb-3">
+                    <label class="form-label">Title</label>
+                    <input class="form-control" type="text" name="title" placeholder="Enter post title..." required>
+                </div>
+
+                <!-- CONTENT -->
+                <div class="mb-3">
+                    <label class="form-label">Content</label>
+                    <textarea class="form-control" name="content" rows="5"
+                              placeholder="Write your post..." required></textarea>
+                </div>
+
+                <!-- IMAGE -->
+                <div class="mb-3">
+                    <label class="form-label">Upload Image</label>
+                    <input class="form-control" type="file" name="image" id="imageInput">
+                </div>
+
+                <!-- IMAGE PREVIEW -->
+                <div class="mb-3 text-center">
+                    <img id="preview" class="img-fluid rounded" style="max-height:200px; display:none;">
+                </div>
+
+                <!-- BUTTON -->
+                <button class="btn btn-primary w-100"> Publish Post</button>
+
+            </form>
+
+        </div>
+
+    </div>
+</div>
+
+<!--  IMAGE PREVIEW SCRIPT -->
+<script>
+    const imageInput = document.getElementById('imageInput');
+    const preview = document.getElementById('preview');
+
+    imageInput.addEventListener('change', function () {
+        const file = this.files[0];
+
+        if (file) {
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = "block";
+        }
+    });
+</script>
+
+{% endblock %}
